@@ -4,8 +4,8 @@ An inputs-only flake that pins `nixpkgs`, `nixpkgs-unstable`, `home-manager` and
 
 [![CI][ci-badge]][ci]
 
-[ci-badge]: https://github.com/jpe-nix/jpe-nix-inputs-pins/actions/workflows/ci.yml/badge.svg
-[ci]: https://github.com/jpe-nix/jpe-nix-inputs-pins/actions/workflows/ci.yml
+[ci-badge]: https://github.com/jpe-nix/jpe-nix-inputs-pins/actions/workflows/ci-gate.yml/badge.svg
+[ci]: https://github.com/jpe-nix/jpe-nix-inputs-pins/actions/workflows/ci-gate.yml
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Installation
