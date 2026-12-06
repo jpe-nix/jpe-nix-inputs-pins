@@ -19,8 +19,6 @@ jobs:
         with:
           extra_nix_config: |
             extra-experimental-features = nix-command flakes
-      - name: Check flake
-        run: nix flake check --all-systems --no-build
       - name: Check lock file is complete
         run: nix flake lock --no-update-lock-file
       - name: Check one node per pin (no duplicate nixpkgs)
@@ -37,4 +35,5 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
     with:
       profile: nix
-      all_systems: false
+      major_tag_follows_main: true
+    secrets: inherit
