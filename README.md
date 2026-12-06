@@ -1,8 +1,10 @@
 # jpe-nix-inputs-pins
 
 An inputs-only flake that pins `nixpkgs`, `nixpkgs-unstable`, `home-manager`,
-`nix-darwin` and `nixos` for the jpe-nix estate. The `nixos` input is the NixOS
-channel of the pinned release, for NixOS-only consumers.
+`home-manager-unstable`, `nix-darwin` and `nixos` for the jpe-nix estate.
+`home-manager-unstable` is Home Manager master, following `nixpkgs-unstable`,
+for libraries that track unstable. The `nixos` input is the NixOS channel of the
+pinned release, for NixOS-only consumers.
 
 [![CI][ci-badge]][ci]
 
@@ -31,6 +33,7 @@ This flake has no outputs. Library flakes follow the inputs they use from pins:
     nixos.follows = "pins/nixos"; # NixOS-only consumers
     nixpkgs-unstable.follows = "pins/nixpkgs-unstable";
     home-manager.follows = "pins/home-manager";
+    home-manager-unstable.follows = "pins/home-manager-unstable";
     nix-darwin.follows = "pins/nix-darwin";
   };
 }
