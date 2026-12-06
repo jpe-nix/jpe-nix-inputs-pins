@@ -23,7 +23,8 @@ jobs:
         run: nix flake lock --no-update-lock-file
       - name: Check one node per pin (no duplicate nixpkgs)
         run: |
-          test "$(jq '[.nodes[] | select(.original.repo == "nixpkgs")] | length' flake.lock)" -eq 2
+          # nixpkgs, nixpkgs-unstable, and nixos are the three declared pins.
+          test "$(jq '[.nodes[] | select(.original.repo == "nixpkgs")] | length' flake.lock)" -eq 3
 
   gate:
     needs: [flake]
