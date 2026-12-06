@@ -1,6 +1,7 @@
 # jpe-nix-inputs-pins
 
-An inputs-only flake that pins `nixpkgs`, `nixpkgs-unstable`, `home-manager` and `nix-darwin` for jpe-nix hosts.
+An inputs-only flake that pins `nixpkgs`, `nixpkgs-unstable`, `home-manager` and
+`nix-darwin` for the jpe-nix estate.
 
 [![CI][ci-badge]][ci]
 
@@ -10,42 +11,52 @@ An inputs-only flake that pins `nixpkgs`, `nixpkgs-unstable`, `home-manager` and
 
 ## Installation
 
-Add it as an input of a top-level flake:
+Every jpe-nix flake, including library flakes, adds the pins input with its
+floating major tag:
 
 ```nix
-inputs.pins.url = "github:jpe-nix/jpe-nix-inputs-pins";
+inputs.pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v<major>";
 ```
 
 ## Usage
 
-The flake has no outputs. A consumer uses its inputs through `follows`:
+This flake has no outputs. Library flakes follow the inputs they use from pins:
 
 ```nix
 {
   inputs = {
-    pins.url = "github:jpe-nix/jpe-nix-inputs-pins";
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v<major>";
     nixpkgs.follows = "pins/nixpkgs";
-
-    some-library = {
-      url = "github:owner/some-library";
-      inputs.nixpkgs.follows = "pins/nixpkgs";
-      inputs.nixpkgs-unstable.follows = "pins/nixpkgs-unstable";
-      inputs.home-manager.follows = "pins/home-manager";
-      inputs.darwin.follows = "pins/nix-darwin";
-    };
+    nixpkgs-unstable.follows = "pins/nixpkgs-unstable";
+    home-manager.follows = "pins/home-manager";
+    nix-darwin.follows = "pins/nix-darwin";
   };
 }
 ```
 
-After `nix flake update pins`, the consumer's lock carries these exact revisions.
+Top-level flakes use pins themselves and point each library at that pins input:
+
+```nix
+{
+  inputs = {
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v<major>";
+    nixpkgs.follows = "pins/nixpkgs";
+    some-library.url = "github:jpe-nix/some-library?ref=v<major>";
+    some-library.inputs.pins.follows = "pins";
+  };
+}
+```
+
+After `nix flake update pins`, the lock file carries the exact revisions.
 
 ## Contract
 
-- **Only a top-level flake consumes it.** Library flakes keep their own standalone defaults. They never take this
-  flake as an input. The top-level flake overrides each library's shared roots. Each library passes its roots to
-  its own children through `follows`, so one override reaches every leaf.
-- **`flake.lock` is the one place revisions are chosen.** A release bump, such as 26.05 to 26.11, edits the four
-  URLs in `flake.nix`.
+- **Every jpe-nix flake consumes pins.** Libraries and host flakes add this flake as an input and follow the roots
+  they use.
+- **Top-level flakes pass their pins input to libraries.** Each library follows its own pins input, so the
+  top-level flake can share the same release selection across its inputs.
+- **Release literals live only in this flake.** A release change edits the URLs in `flake.nix`; every other
+  repository only relocks.
 
 ## Contributing
 
