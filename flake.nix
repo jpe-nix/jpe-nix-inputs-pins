@@ -1,6 +1,7 @@
 {
   # Inputs-only flake: the single place nixpkgs, NixOS, Home Manager and
-  # nix-darwin releases are named for the whole jpe-nix estate.
+  # nix-darwin releases are named for the whole jpe-nix estate. The 26.11
+  # nixpkgs channel is `nixpkgs-26.11`, without a Darwin-specific suffix.
   #
   # `nixos` is the NixOS channel of the pinned release, for NixOS-only consumers.
   # `home-manager-unstable` pairs Home Manager master with nixpkgs-unstable
@@ -28,15 +29,15 @@
   inputs = {
     # Release branch = the intended major pin. Moving to a new release is an
     # edit to these URLs, nothing else in the estate.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
 
-    nixos.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixos.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # For individual packages whose usable version outruns the stable release.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -46,7 +47,7 @@
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
